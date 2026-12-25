@@ -195,7 +195,7 @@ We adopt their caveat because it is honest and because it is true of us too.
 
 ### 3.7 Sealing is chunked, and chunk boundaries are visible to an attacker
 
-The sealing cipher is **Fernet** (`cryptography` 50.0.1): AES-128-CBC with PKCS7 padding,
+The sealing cipher is **Fernet** (`cryptography` 50.0.2): AES-128-CBC with PKCS7 padding,
 HMAC-SHA256 authentication, IVs from `os.urandom()`. The official documentation states its
 limitation plainly: *"Fernet is ideal for encrypting data that easily fits in memory."*
 

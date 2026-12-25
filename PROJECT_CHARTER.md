@@ -173,7 +173,7 @@ shipped.
 - **Local-first.** Zero network calls at runtime. Zero telemetry. Proven by a test that fails if any
   network capability appears.
 - **Sealed by default.** Harmful content encrypted at rest. Safe preview only. Every unseal explicit
-  and logged. **Cipher: Fernet** (AES-128-CBC + HMAC-SHA256), `cryptography` 50.0.1. Chunked, so the
+  and logged. **Cipher: Fernet** (AES-128-CBC + HMAC-SHA256), `cryptography` 50.0.2. Chunked, so the
   size limit is answered rather than inherited. *(Ruling R-5, D-9.)*
 - **Supply chain to the ts-sentry bar.** Hash-locked dependencies, SHA-pinned actions, SBOM, signed
   release artifacts with provenance attestation.
@@ -394,6 +394,7 @@ Every change to this charter after ratification gets a row here.
 
 | # | Date | Change | Ruled by | Verbatim ruling |
 |---|---|---|---|---|
+| A-7 | 2026-12-25 | §5.1, dependency pin only. D-61 records the delegated decision. | Builder under director delegation | Update `cryptography` from 50.0.1 to 50.0.2 and regenerate the runtime lock. Keep Fernet and the sealed format unchanged. |
 | A-6 | 2026-08-30 | **§4's `estimate` row a third time, and §8 gains the stratified limits.** A-5 named four interval words; **one of them was wrong and the measurement is what found it.** `design_clopper_pearson` would have promised coverage at or above nominal — the only reason `clopper_pearson` is worth having — and the measured worst conditional coverage is **0.7472 against a nominal 0.90**. The construction is Korn-Graubard's, so the name is now `design_korn_graubard`. **Three names, not four.** §8 gains the 96-point coverage table, the note that neither design interval holds its level, and the second failure mode the binomial case never had: at rare rates the interval frequently **does not exist**. **No method is recommended** — A-4's reasoning held, even though Korn-Graubard is measurably better | Director | **Verbatim below** |
 | A-5 | 2026-08-30 | **§4's `estimate` row again.** Under **Q15** the plan's interval vocabulary **depends on the design**: `design_wilson` / `design_clopper_pearson` under `stratified`, the binomial pair under `srs`, and each refused under the other. Four words where A-4 named two, and **the cost is the ruling's rather than the drafting's**. The row also states **how** Se/Sp are supplied — hashed plan fields, both or neither, validated at load — which A-4 left to inference. Ruled after the witness gate passed: `svy` reproduces our stratified estimate, standard error and degrees of freedom exactly, so a stratified interval can be witnessed and D2.9's conclusion does not reach it | Director | **Verbatim below** |
 | A-4 | 2026-08-29 | **§4's `estimate` row and two honest limits.** Under **Q11 / D-37** the plan names the interval method and there is no default, so **neither interval is primary** and §4 said one was. Two limits added: what the choice costs in coverage at rare-event rates, and — the one that was invisible — **what we ship is limited by what we can witness**, since our own anchor recommends two intervals we cannot validate and therefore do not ship. Ruled after the builder raised it as a question about §6 reading as pure strength | Director | **Verbatim below** |
