@@ -910,7 +910,7 @@ fresh clone. Ruled into **D2.14**.
 | S-5.2b | Supply-chain posture | OpenSSF `ossf/scorecard` | **v5.5.0**, released **2026-04-23** | **2026-11-28** |
 | S-5.3 | Hash chain and all digests | **SHA-256**, NIST **FIPS 180-4** (Secure Hash Standard) | `https://csrc.nist.gov/pubs/fips/180-4/upd1/final`, fetched **2026-08-28**, HTTP 200 | never — fixed publication |
 
-| S-5.4a *(new, 2026-08-31)* | **Release-path actions, SHA-pinned** — D3.15 | `actions/upload-artifact` **v7.0.1** (`043fb46d1a93c77aae656e7c1c64a875d1fc6a0a`); `actions/download-artifact` **v8.0.1** (`3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c`); `pypa/gh-action-pypi-publish` **v1.14.2** (`dc37677b2e1c63e2034f94d8a5b11f265b73ba33`); `docker/login-action` **v4.6.0** (`dbcb813823bdd20940b903addbd779551569679f`); `docker/build-push-action` **v7.3.0** (`53b7df96c91f9c12dcc8a07bcb9ccacbed38856a`) | Every SHA resolved from the tag through the GitHub API on **2026-08-31**, dereferencing annotated tags to their commit — not copied from documentation. `actions/attest-build-provenance` is **S-5.2a** and is pinned to the version recorded there. **These run only on a tag or a manual dispatch**, never on a push | **every phase close** (TW-4 reads `gate.yml`; these are not in it, and that gap is stated in TW-4's own row) |
+| S-5.4a *(updated 2026-12-25)* | **Release-path actions, SHA-pinned** — D3.15 | `actions/upload-artifact` **v7.0.2** (`cf430e030ddbb5b0abf93d22962f4752f3646cd9`); `actions/download-artifact` **v8.0.2** (`9000827ccba6bdab643e8b6fd33ac0654aef8333`); `pypa/gh-action-pypi-publish` **v1.14.3** (`7245906fb61fa33a13554f9d5fb856fe61758086`); `docker/login-action` **v4.7.0** (`81c6f93d4bc991e510b342a00b419b3bb4efc5c6`); `docker/build-push-action` **v7.4.0** (`c3c9e263c25d99ce0380d002d59b67737d91b0dc`) | Verified each tag against its upstream commit on **2026-12-25**. The four JavaScript actions declare Node 24. The PyPI action is composite. `actions/attest-build-provenance` is **S-5.2a** and is pinned to the version recorded there. These steps run on release tags or manual dispatch, never on a branch push | **every phase close** (TW-4 reads `gate.yml`; these are not in it, and that gap is stated in TW-4's own row) |
 | S-5.4b *(new, 2026-08-31)* | **Build and SBOM tooling** — D3.15 | `build` **1.6.0**; `cyclonedx-bom` **7.3.1**, emitting CycloneDX JSON | Versions read live from PyPI on **2026-08-31**. Build-time only: neither is a runtime dependency and neither appears in `constraints.txt`, which locks what an operator installs | **at the release** |
 | S-5.4c *(new, 2026-08-31)* | **Container base image, pinned by digest** — D3.12 / D-56 | `docker.io/library/python:3.14-slim` @ `sha256:cae66f2ef0ec51a9891263eeee7f987dacf0a9879e8aa9353d5606e0530619a5` | Resolved **2026-08-31** with `docker buildx imagetools inspect`. **By digest, not tag, for S-2.1a's reason**: a tag moves, a digest does not. Built and the shipped example run inside it before this row was written | **at the release** |
 | S-5.4 | CI actions, SHA-pinned per charter 5.1 | `actions/checkout` **v7.0.1** (`3d3c42e5aac5ba805825da76410c181273ba90b1`); `actions/setup-python` **v7.0.0** (`5fda3b95a4ea91299a34e894583c3862153e4b97`) | Re-pinned 2026-08-31 under **O-19 / D3.1**. Both declare `using: node24` in `action.yml` **at the pinned SHA**, fetched 2026-08-31 — derived, not hand-written, because this row's predecessor said *both target Node 20* when checkout v5.0.0 (`08c6903...`) declared node24 at its own SHA: **C-50**. The setup-python half was true — v5.6.0 declared node20 and was force-run on Node 24 from the 2025-09-19 changelog. **TW-4.** | **every phase close** (TW-4) |
@@ -929,7 +929,7 @@ auditability anchors on reviewed, aged primitives. Full reasoning in `docs/DECIS
 authentication"*, and IVs from `os.urandom()`. Stated limitation: *"Fernet is ideal for encrypting
 data that easily fits in memory."*
 
-## S-6 — Toolchain (all current as of 2026-08-28; `ruff` and `hypothesis` re-pinned 2026-09-07)
+## S-6 — Toolchain (baseline 2026-08-28, updated rows dated below)
 
 Per the director's standing direction: everything aligned to the latest.
 
@@ -937,11 +937,11 @@ Per the director's standing direction: everything aligned to the latest.
 |---|---|---|---|
 | Python (development line) | **3.14.7** | 3.14 line from 2025-10-07 | EOL 2030-10-31; this machine runs 3.14.0 |
 | Python (floor) | **3.12** | 2023-10-02 | EOL 2028-10-31. Also the hard floor: `numpy` and `scipy` both require ≥ 3.12. Ruling **R-6**. |
-| `cryptography` | **50.0.1** | 2026-08-25 | |
-| `ruff` | **0.16.6** *(re-pinned 2026-09-07)* | 2026-09-03 | run **both** `ruff check` and `ruff format --check` — one green says nothing about the other. **0.16.5 until 2026-09-07**, when Dependabot PR #1 bumped it; merged at `a3555e7`. Release date read from PyPI's artifact upload time, 2026-09-07 |
-| `mypy` | **2.3.1** | 2026-08-15 | strict mode |
-| `pytest` | **9.1.1** | 2026-06-19 | |
-| `hypothesis` | **6.167.1** *(re-pinned 2026-09-07)* | 2026-08-30 | **6.165.10 until 2026-09-07**, when Dependabot PR #2 bumped it; merged at `d99a532`. Pinned but unused: no module under `src/`, `tests/` or `tools/` imports it, searched 2026-09-07. Release date read from PyPI's artifact upload time, 2026-09-07 |
+| `cryptography` | **50.0.2** *(re-pinned 2026-12-25)* | 2026-09-30 | Previously 50.0.1. PR #12. |
+| `ruff` | **0.17.3** *(re-pinned 2026-12-25)* | 2026-10-27 | Previously 0.16.6. PR #25. run **both** `ruff check` and `ruff format --check` — one green says nothing about the other. **0.16.5 until 2026-09-07**, when Dependabot PR #1 bumped it; merged at `a3555e7`. Release date read from PyPI's artifact upload time, 2026-09-07 |
+| `mypy` | **2.4.1** *(re-pinned 2026-12-25)* | 2026-10-28 | Previously 2.3.1. PR #23. strict mode |
+| `pytest` | **9.2.0** *(re-pinned 2026-12-25)* | 2026-10-27 | Previously 9.1.1. PR #22. |
+| `hypothesis` | **6.170.13** *(re-pinned 2026-12-25)* | 2026-10-28 | Previously 6.167.1. PR #24. **6.165.10 until 2026-09-07**, when Dependabot PR #2 bumped it; merged at `d99a532`. Pinned but unused: no module under `src/`, `tests/` or `tools/` imports it, searched 2026-12-25. Release date read from PyPI's artifact upload time, 2026-09-07 |
 | `numpy` | **2.5.2** | 2026-08-09 | requires Python ≥ 3.12 |
 | `scipy` | **1.18.1** | 2026-08-21 | requires Python ≥ 3.12 |
 | `click` | **8.5.0** | 2026-08-26 | CLI candidate |
@@ -1054,3 +1054,4 @@ Tracked by name until discharged. Each is owned by a named phase.
 | 2026-08-29 | Claude (builder), Phase 1 to 2 boundary | S-4.2's digest and page count, re-derived from the file | `daff77f0...31337b`, 48 pages. Both match what was recorded |
 | 2026-08-29 | **Director's ruling** | **O-18 closed**, with the Parliament-and-Council boundary written into S-4.3 | Closed on the evidence above |
 | 2026-08-29 | Claude (builder), first `--check` of TW-4 | **S-5.4's actions against their latest releases** | **TW-4 FIRED.** `checkout` v5.0.0 vs latest **v7.0.1**; `setup-python` v5.6.0 vs latest **v7.0.0**. Both two majors back. O-19 |
+| 2026-12-25 | Codex, maintenance review | S-5.1, S-5.4a and the five S-6 pins in D-61 | Matched all five action commits to upstream tags. Checked the Python release dates against the first PyPI uploads. The previous cipher pin was 50.0.1. |

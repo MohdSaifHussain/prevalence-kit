@@ -33,10 +33,10 @@ no PyPI or TestPyPI until it is (R3.2, D-46). Then: rehearsal, release, ROOST PR
 
 | File | What it is |
 |---|---|
-| `PROJECT_CHARTER.md` | **Binding.** Scope, six verbs, hard rules, honest limits. **A-0 … A-6 all applied.** §8's honest limits are a deliverable, not a footer |
+| `PROJECT_CHARTER.md` | **Binding.** Scope, six verbs, hard rules, honest limits. **A-0 … A-7 all applied.** §8's honest limits are a deliverable, not a footer |
 | `docs/contracts/PHASE-2-CONTRACT.md` | **CLOSED 2026-08-31.** Q1–Q15 ruled, D2.1–D2.17 done. **§11 is the outcome; §8a is the checklist the director ran and §8b amends it.** Read §11's carried table before planning Phase 3 |
 | `docs/contracts/PHASE-2-HAND-RUN.md` | **The exit evidence, and a dated reading — never edited.** 34 rows run by the director. Two were wrong and both were the builder's |
-| `docs/DECISIONS.md` | **D-1 … D-58.** Why each choice, and what was rejected. **T-2's admission rule is at the head** |
+| `docs/DECISIONS.md` | **D-1 … D-61.** Why each choice, and what was rejected. **T-2's admission rule is at the head** |
 | `docs/CORRECTIONS.md` | Every claim that was wrong. **Counts claims that reached a commit *or changed a ruling*** |
 | `docs/FINDINGS.md` | Findings register. `check_claims` reconciles it against the code |
 | `docs/STANDARDS.md` | Every source pinned by version, date, digest or DOI. **S-8 pins the retrieval *procedures* too** |
@@ -424,7 +424,8 @@ Each of these cost time or produced a defect. None is obvious from the code.
   here, **including the dated readings that are never edited**. Nothing fails today. The day
   someone writes a mis-formatted Python fence into one, two rules collide. **Re-derived at 0.16.6
   on 2026-09-07**, when Dependabot bumped the pin: both versions report the same **77 files already
-  formatted**, so the bump changed nothing about what the format half walks.
+  formatted**, so the bump changed nothing about what the format half walks. On 2026-12-25,
+  Ruff 0.17.3 also reported **77 files already formatted**.
 - **The findings register cannot hold an accepted-but-unfixed finding.** `check_findings` fails
   the gate for any row whose status is `open`, while the register's own vocabulary defines `open`
   as *accepted, not yet fixed*. So an F-number attaches when its **fix** lands, not when the

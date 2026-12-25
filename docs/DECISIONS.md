@@ -1910,6 +1910,22 @@ director's stated intent, and it would make the container build-it-yourself.
 
 ---
 
+## D-61 — Keep the runtime lock and the release record in step with Dependabot
+
+**Date:** 2026-12-25 · **Made in:** maintenance review · **Decision delegated by the director**
+
+Take the five release action updates (#5, #13, #14, #18, #19), the four development
+tool updates (#22–#25) and the patch to `cryptography` (#12). Keep each action pinned
+to its release commit. S-5.4a records those commits and S-6 records the Python pins.
+
+Taking #12 alone would leave the container and the release SBOM on 50.0.1 while the
+package asks for 50.0.2. Regenerate the lock from `requirements.in` under D-57.
+Amend only the version in charter §5.1 (A-7) and update S-5.1 and the security
+description. D-9 still governs the cipher. No change to the evidence format or
+estimation methods is needed.
+
+---
+
 ## Carried obligations opened by these decisions
 
 | # | Obligation | Owner | Opened by |
