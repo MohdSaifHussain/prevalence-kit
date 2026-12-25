@@ -86,6 +86,21 @@ Read the relevant documents in full before relying on a rule or changing a claim
 - Preserve evidence and Git history. Report security issues privately as described in SECURITY.
   Keep release tags, publishing and visibility changes separately authorized.
 
+## Credit Codex contributions
+
+When Codex contributes to a change, include this exact line once at the end of the commit
+message, including commits made through GitHub tools and the final squash message.
+
+```text
+Co-authored-by: Codex <noreply@openai.com>
+```
+
+Keep the original author and all other trailers. Leave one blank line between the message
+body and the trailer block. Check the resulting commit on the target branch. Do not rewrite
+published history to add credit or claim work Codex only reviewed or merged.
+
+See [OpenAI's Codex attribution instructions](https://github.com/openai/codex/blob/f8cc658d4616a071489aa0d2d67a04b57cb20412/codex-rs/ext/git-attribution/src/world_state.rs#L18-L21).
+
 ## Review dependencies and pull requests
 
 1. Inspect the diff, reviews and checks at the exact PR head. Recheck after conflict resolution.
