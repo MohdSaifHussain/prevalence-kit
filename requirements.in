@@ -9,5 +9,5 @@
 # [dev] extra, they never ship, and an operator installing this tool never
 # pulls them.
 cryptography==50.0.2
-PyYAML==6.0.3
+PyYAML==6.0.5
 click==8.5.0
