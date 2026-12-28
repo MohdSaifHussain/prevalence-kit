@@ -10,4 +10,4 @@
 # pulls them.
 cryptography==50.0.2
 PyYAML==6.0.3
-click==8.5.0
+click==8.5.1
