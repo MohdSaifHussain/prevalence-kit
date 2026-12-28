@@ -26,7 +26,7 @@ classifiers = [
 dependencies = [
     "cryptography==50.0.2", # sealing (Fernet). docs/STANDARDS.md S-5.1, D-9
     "PyYAML==6.0.3",        # plan files
-    "click==8.5.0",         # CLI. D-16
+    "click==8.5.1",         # CLI. D-16
 ]
 
 [project.optional-dependencies]
