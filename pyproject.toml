@@ -32,7 +32,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
-    "hypothesis==6.170.13",
+    "hypothesis==6.178.0",
     "ruff==0.17.3",
     "mypy==2.4.1",
     "types-PyYAML",
